@@ -1,0 +1,26 @@
+<template>
+  <style>
+    @font-face { font-family: "JB"; font-weight: 700; src: url(assets/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #ffffff; }
+    .w { display: inline-block; opacity: 0; margin: 0 0.08em; }
+    .acc { color: #e3000f; }
+    .chip { position: absolute; font-family: "JB", monospace; font-weight: 700; letter-spacing: 0.1em; color: #c9c3d8; text-align: center; left: 0; right: 0; }
+    .glowp { filter: drop-shadow(0 0 26px rgba(160, 120, 255, 0.55)); }
+    #gc-q { position: absolute; left: 40px; right: 40px; top: 620px; text-align: center; font-size: 150px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.04em; line-height: 1.02; }
+    #gc-s { top: 1060px; font-size: 52px; }
+  </style>
+  <div id="root" data-composition-id="gancho" data-width="1080" data-height="1920">
+    <div id="gancho-sc">
+      <div id="gc-q"><span>Algo</span><br /><span class="acc">cambió…</span></div>
+      <div class="chip" id="gc-s"><span class="w">EN DRAGUZ SHOP</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = (sel, times) => times.forEach((t, i) => tl.fromTo(`${sel} .w:nth-of-type(${i + 1})`, { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, t));
+    W("#gc-s", [2.1]);
+    tl.fromTo("#gc-q", { scale: 1 }, { scale: 1.06, duration: 3.2, ease: "none" }, 0);
+    tl.to("#gancho-sc", { x: -1080, duration: 0.22, ease: "power3.in" }, 3.4 - 0.22);
+    window.__timelines["gancho"] = tl;
+  </script>
+</template>

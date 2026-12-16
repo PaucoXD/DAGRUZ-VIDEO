@@ -1,0 +1,32 @@
+<template>
+  <style>
+    @font-face { font-family: "JB"; font-weight: 700; src: url(assets/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #ffffff; }
+    .w { display: inline-block; opacity: 0; margin: 0 0.08em; }
+    .acc { color: #e3000f; }
+    .chip { position: absolute; font-family: "JB", monospace; font-weight: 700; letter-spacing: 0.1em; color: #c9c3d8; text-align: center; left: 0; right: 0; }
+    .glowp { filter: drop-shadow(0 0 26px rgba(160, 120, 255, 0.55)); }
+    #pf-h { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-size: 96px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.04em; line-height: 1.02; }
+    #pf-ring { position: absolute; left: 240px; top: 600px; width: 600px; height: 600px; border-radius: 50%; padding: 14px; background: conic-gradient(#e3000f, #8a4dff, #e3000f); box-shadow: 0 0 70px rgba(160, 120, 255, 0.6); }
+    #pf-img { width: 100%; height: 100%; border-radius: 50%; border: 10px solid #09090c; background: url(assets/img/perfil.png) center / cover no-repeat; }
+    #pf-q { position: absolute; left: 0; right: 0; top: 1320px; text-align: center; font-size: 80px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; line-height: 1.05; }
+  </style>
+  <div id="root" data-composition-id="perfil" data-width="1080" data-height="1920">
+    <div id="perfil-sc">
+      <div id="pf-h"><span class="w">Nueva foto</span><br /><span class="w acc">de perfil</span></div>
+      <div id="pf-ring"><div id="pf-img"></div></div>
+      <div id="pf-q"><span class="w">Misma calidad</span><br /><span class="w acc">de siempre</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = (sel, times) => times.forEach((t, i) => tl.fromTo(`${sel} .w:nth-of-type(${i + 1})`, { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, t));
+    tl.fromTo("#perfil-sc", { x: 1080 }, { x: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0);
+    W("#pf-h", [0.05, 0.3]);
+    tl.fromTo("#pf-ring", { scale: 0.3, opacity: 0, rotate: -90 }, { scale: 1, opacity: 1, rotate: 0, duration: 0.5, ease: "back.out(1.5)" }, 0.2);
+    tl.fromTo("#pf-img", { scale: 1 }, { scale: 1.04, duration: 2.2, ease: "none" }, 0.7);
+    W("#pf-q", [1.1, 1.45]);
+    tl.to("#perfil-sc", { x: -1080, duration: 0.22, ease: "power3.in" }, 2.8 - 0.22);
+    window.__timelines["perfil"] = tl;
+  </script>
+</template>
