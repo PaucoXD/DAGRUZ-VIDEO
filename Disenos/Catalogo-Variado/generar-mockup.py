@@ -14,7 +14,11 @@ def bg(S=1000):
     return im
 BG=bg()
 def mock(design,cut,out):
+    white=cut.endswith('-blanca'); cut=cut.replace('-blanca','')
     tee=Image.open(A+'tee-%s.png'%cut).convert('RGBA')
+    if white:
+        a=tee.getchannel('A'); g=tee.convert('L').point(lambda v:min(255,int(200+v*1.6)))
+        tee=Image.merge('RGBA',(g,g,g,a))
     S=1000; th=int(S*0.92); tee=tee.resize((int(tee.width*th/tee.height),th),Image.LANCZOS)
     im=BG.copy().convert('RGBA'); tx=(S-tee.width)//2; ty=(S-th)//2
     im.alpha_composite(tee,(tx,ty))
