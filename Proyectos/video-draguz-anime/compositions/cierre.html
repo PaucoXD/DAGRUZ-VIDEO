@@ -1,0 +1,36 @@
+<template>
+  <style>
+    @font-face { font-family: "JP"; src: url(assets/fonts/jp-sub.woff2) format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #ffffff; }
+    .w { display: inline-block; opacity: 0; margin: 0 0.06em; }
+    .acc { color: #e3000f; }
+    .h { position: absolute; left: 30px; right: 30px; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.98; transform: skewX(-8deg); -webkit-text-stroke: 4px #000; paint-order: stroke fill; text-shadow: 8px 8px 0 #000; }
+    .pn { position: absolute; background-size: cover; background-position: center; border: 10px solid #fff; outline: 6px solid #000; box-shadow: 18px 18px 0 #e3000f; }
+    .jp { position: absolute; font-family: "JP", sans-serif; color: #e3000f; font-size: 150px; opacity: 0.9; -webkit-text-stroke: 4px #000; paint-order: stroke fill; }
+    .tag { position: absolute; padding: 10px 26px; background: #e3000f; border: 6px solid #000; font-size: 54px; font-weight: 900; text-transform: uppercase; transform: skewX(-8deg); white-space: nowrap; box-shadow: 8px 8px 0 #000; }
+    .bub { position: absolute; background: #fff; color: #000; border: 8px solid #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 900; text-transform: uppercase; }
+    #ci-l { position: absolute; left: 90px; width: 900px; top: 480px; height: 386px; background: url(assets/img/logo.png) center / contain no-repeat; filter: drop-shadow(10px 10px 0 #000); opacity: 0; }
+    #ci-d { top: 960px; font-size: 112px; }
+    #ci-f { position: absolute; left: 0; right: 0; top: 1240px; text-align: center; font-size: 34px; white-space: nowrap; font-weight: 900; letter-spacing: 0.08em; opacity: 0; }
+    #ci-jp { left: 80px; top: 200px; font-size: 120px; }
+  </style>
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920">
+    <div id="cierre-sc">
+      <div class="jp" id="ci-jp">ドラグズ</div>
+      <div id="ci-l"></div>
+      <div class="h" id="ci-d"><span class="w">Define your</span><br /><span class="w acc">different</span></div>
+      <div id="ci-f">WHATSAPP 81 2341 2206 · DRAGUZSHOP.COM</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = (sel, times) => times.forEach((t, i) => tl.fromTo(`${sel} .w:nth-of-type(${i + 1})`, { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power4.out" }, t));
+    const SLAM = (sel, t, r = -6) => tl.fromTo(sel, { opacity: 0, scale: 1.5, rotation: r * 2 }, { opacity: 1, scale: 1, rotation: r, duration: 0.22, ease: "power4.out" }, t);
+    tl.fromTo("#cierre-sc", { x: 1080 }, { x: 0, duration: 0.2, ease: "power3.out", immediateRender: true }, 0);
+    tl.fromTo("#ci-l", { scale: 1.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power4.out" }, 0.25);
+    SLAM("#ci-jp", 0.5, -4);
+    W("#ci-d", [1.2, 1.6]);
+    tl.fromTo("#ci-f", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.9);
+    window.__timelines["cierre"] = tl;
+  </script>
+</template>

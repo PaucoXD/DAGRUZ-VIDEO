@@ -1,0 +1,45 @@
+<template>
+  <style>
+    @font-face { font-family: "JP"; src: url(assets/fonts/jp-sub.woff2) format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #ffffff; }
+    .w { display: inline-block; opacity: 0; margin: 0 0.06em; }
+    .acc { color: #e3000f; }
+    .h { position: absolute; left: 30px; right: 30px; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.98; transform: skewX(-8deg); -webkit-text-stroke: 4px #000; paint-order: stroke fill; text-shadow: 8px 8px 0 #000; }
+    .pn { position: absolute; background-size: cover; background-position: center; border: 10px solid #fff; outline: 6px solid #000; box-shadow: 18px 18px 0 #e3000f; }
+    .jp { position: absolute; font-family: "JP", sans-serif; color: #e3000f; font-size: 150px; opacity: 0.9; -webkit-text-stroke: 4px #000; paint-order: stroke fill; }
+    .tag { position: absolute; padding: 10px 26px; background: #e3000f; border: 6px solid #000; font-size: 54px; font-weight: 900; text-transform: uppercase; transform: skewX(-8deg); white-space: nowrap; box-shadow: 8px 8px 0 #000; }
+    .bub { position: absolute; background: #fff; color: #000; border: 8px solid #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 900; text-transform: uppercase; }
+    #ca-d { left: 290px; top: 230px; width: 500px; height: 260px; font-size: 150px; }
+    #ca-c { top: 520px; font-size: 92px; }
+    #ca-p1 { left: 50px; top: 720px; width: 470px; height: 560px; transform: rotate(-3deg); }
+    #ca-p2 { left: 560px; top: 720px; width: 470px; height: 560px; transform: rotate(3deg); }
+    #ca-t1 { left: 120px; top: 1250px; } #ca-t2 { left: 620px; top: 1250px; }
+    #ca-a { top: 1400px; font-size: 64px; }
+    #ca-r { top: 1560px; font-size: 110px; }
+  </style>
+  <div id="root" data-composition-id="calidad" data-width="1080" data-height="1920">
+    <div id="calidad-sc">
+      <div class="bub" id="ca-d">DTF</div>
+      <div class="h" id="ca-c"><span class="w acc">a todo color</span></div>
+      <div class="pn" id="ca-p1" style="background-image:url(assets/img/anime/anime-30-levi-regular.jpg)"></div>
+      <div class="pn" id="ca-p2" style="background-image:url(assets/img/anime/anime-21-rengoku-oversize.jpg)"></div>
+      <div class="tag" id="ca-t1">Regular</div><div class="tag" id="ca-t2">Oversize</div>
+      <div class="h" id="ca-a"><span class="w">100% algodón</span></div>
+      <div class="h" id="ca-r"><span class="w acc">2 a 3 días</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = (sel, times) => times.forEach((t, i) => tl.fromTo(`${sel} .w:nth-of-type(${i + 1})`, { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power4.out" }, t));
+    const SLAM = (sel, t, r = -6) => tl.fromTo(sel, { opacity: 0, scale: 1.5, rotation: r * 2 }, { opacity: 1, scale: 1, rotation: r, duration: 0.22, ease: "power4.out" }, t);
+    tl.fromTo("#calidad-sc", { x: 1080 }, { x: 0, duration: 0.2, ease: "power3.out", immediateRender: true }, 0);
+    tl.fromTo("#ca-d", { scale: 0, rotation: 20 }, { scale: 1, rotation: -5, duration: 0.3, ease: "back.out(2.2)" }, 0.27);
+    W("#ca-c", [1.1]);
+    SLAM("#ca-p1", 3.35, -3); tl.fromTo("#ca-t1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.15 }, 3.45);
+    SLAM("#ca-p2", 4.05, 3); tl.fromTo("#ca-t2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.15 }, 4.15);
+    W("#ca-a", [2.9]);
+    W("#ca-r", [4.95]);
+    tl.to("#calidad-sc", { x: -1080, duration: 0.18, ease: "power3.in" }, 6.7 - 0.18);
+    window.__timelines["calidad"] = tl;
+  </script>
+</template>

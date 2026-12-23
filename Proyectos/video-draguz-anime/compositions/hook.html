@@ -1,0 +1,33 @@
+<template>
+  <style>
+    @font-face { font-family: "JP"; src: url(assets/fonts/jp-sub.woff2) format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #ffffff; }
+    .w { display: inline-block; opacity: 0; margin: 0 0.06em; }
+    .acc { color: #e3000f; }
+    .h { position: absolute; left: 30px; right: 30px; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.98; transform: skewX(-8deg); -webkit-text-stroke: 4px #000; paint-order: stroke fill; text-shadow: 8px 8px 0 #000; }
+    .pn { position: absolute; background-size: cover; background-position: center; border: 10px solid #fff; outline: 6px solid #000; box-shadow: 18px 18px 0 #e3000f; }
+    .jp { position: absolute; font-family: "JP", sans-serif; color: #e3000f; font-size: 150px; opacity: 0.9; -webkit-text-stroke: 4px #000; paint-order: stroke fill; }
+    .tag { position: absolute; padding: 10px 26px; background: #e3000f; border: 6px solid #000; font-size: 54px; font-weight: 900; text-transform: uppercase; transform: skewX(-8deg); white-space: nowrap; box-shadow: 8px 8px 0 #000; }
+    .bub { position: absolute; background: #fff; color: #000; border: 8px solid #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 900; text-transform: uppercase; }
+    #hk-q { top: 560px; font-size: 150px; }
+    #hk-b { left: 190px; top: 1180px; width: 700px; height: 300px; font-size: 76px; }
+    #hk-jp { right: 60px; top: 180px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-sc">
+      <div class="jp" id="hk-jp">アニメ</div>
+      <div class="h" id="hk-q"><span>¿Eres fan</span><br /><span class="acc">del anime?</span></div>
+      <div class="bub" id="hk-b">¡Esto es<br />para ti!</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = (sel, times) => times.forEach((t, i) => tl.fromTo(`${sel} .w:nth-of-type(${i + 1})`, { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power4.out" }, t));
+    const SLAM = (sel, t, r = -6) => tl.fromTo(sel, { opacity: 0, scale: 1.5, rotation: r * 2 }, { opacity: 1, scale: 1, rotation: r, duration: 0.22, ease: "power4.out" }, t);
+    tl.fromTo("#hk-q", { scale: 1.12 }, { scale: 1, duration: 0.5, ease: "power3.out" }, 0);
+    SLAM("#hk-jp", 0.5, 4);
+    tl.fromTo("#hk-b", { scale: 0, rotation: -15 }, { scale: 1, rotation: -4, duration: 0.3, ease: "back.out(2.2)" }, 1.55);
+    tl.to("#hook-sc", { x: -1080, duration: 0.18, ease: "power3.in" }, 2.8 - 0.18);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>
