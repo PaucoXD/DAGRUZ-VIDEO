@@ -1,0 +1,45 @@
+<template>
+  <style>
+    @font-face { font-family: "JB"; font-weight: 700; src: url(assets/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #ffffff; }
+    .w { display: inline-block; opacity: 0; margin: 0 0.08em; }
+    .acc { color: #e3000f; }
+    .h { position: absolute; left: 40px; right: 40px; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -0.04em; line-height: 1.02; }
+    .tee { position: absolute; background: url(assets/img/tee-oversize.png) center / contain no-repeat; filter: drop-shadow(0 0 40px rgba(160, 120, 255, 0.5)); }
+    .pill { padding: 16px 30px; border-radius: 16px; border: 4px solid rgba(201, 195, 216, 0.5); font-size: 46px; font-weight: 900; text-transform: uppercase; color: #8a84a0; white-space: nowrap; }
+    .dz { position: absolute; width: 420px; margin-left: -210px; color: #ffffff; text-align: center; transform-origin: 50% 0%; font-family: "Montserrat", sans-serif; }
+    .dz-t { font-weight: 900; font-size: 50px; line-height: 0.9; letter-spacing: -0.01em; white-space: nowrap; }
+    .dz-o { color: #0b0b0e; -webkit-text-stroke: 1.6px #ffffff; }
+    .dz-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+    .ph { height: 112px; border-radius: 3px; background: linear-gradient(160deg, #8a8a90, #2c2c31); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+    .ph:nth-child(3n+2) { background: linear-gradient(200deg, #b0b0b5, #3a3a3f); }
+    .ph:nth-child(3n) { background: linear-gradient(130deg, #5c5c62, #1f1f23); }
+    .ph svg { width: 34px; height: 34px; opacity: 0.85; }
+    .ph i { font-style: normal; font-family: "JB", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.85; }
+    .dz-n { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-weight: 900; font-size: 30px; letter-spacing: 0.02em; }
+    .dz-n span { font-family: "JB", monospace; font-size: 24px; letter-spacing: -0.05em; }
+    .dz-f { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+    .dz-f b { font-family: "JB", monospace; font-size: 26px; }
+    .dz-f em { font-style: normal; border: 2px solid #ffffff; padding: 6px 10px; font-size: 12px; font-weight: 800; line-height: 1.15; text-transform: uppercase; }
+    #pa-a { left: 20px; top: 520px; width: 520px; height: 572px; }
+    #pa-b { left: 540px; top: 520px; width: 520px; height: 572px; }
+  </style>
+  <div id="root" data-composition-id="pareja" data-width="1080" data-height="1920">
+    <div id="pareja-sc">
+      <div class="h" style="top:250px;font-size:110px"><span class="w">Una para ti</span></div>
+      <div class="tee" id="pa-a"><div class="dz" style="left:260px;top:118px;transform:scale(0.6)"><div class="dz-t" id="pa-t1">GIRLFRIEND</div><div class="dz-t dz-o" id="pa-t2">GIRLFRIEND</div><div class="dz-t dz-o" id="pa-t3">GIRLFRIEND</div><div class="dz-g" id="pa-g"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i>TU FOTO</i></div><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i>TU FOTO</i></div><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i>TU FOTO</i></div><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i>TU FOTO</i></div><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i>TU FOTO</i></div><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i>TU FOTO</i></div><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i>TU FOTO</i></div><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i>TU FOTO</i></div></div><div class="dz-n" id="pa-n">SOFÍA<span>////////////</span></div><div class="dz-f" id="pa-f"><b>08/06/23</b><em>Lo mejor de<br>mi vida eres tú</em></div></div></div>
+      <div class="tee" id="pa-b"><div class="dz" style="left:260px;top:118px;transform:scale(0.6)"><div class="dz-t" id="pb-t1">BOYFRIEND</div><div class="dz-t dz-o" id="pb-t2">BOYFRIEND</div><div class="dz-t dz-o" id="pb-t3">BOYFRIEND</div><div class="dz-g" id="pb-g"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i>TU FOTO</i></div><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i>TU FOTO</i></div><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i>TU FOTO</i></div><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i>TU FOTO</i></div><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i>TU FOTO</i></div><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i>TU FOTO</i></div><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i>TU FOTO</i></div><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i>TU FOTO</i></div></div><div class="dz-n" id="pb-n">DANIEL<span>////////////</span></div><div class="dz-f" id="pb-f"><b>08/06/23</b><em>Lo mejor de<br>mi vida eres tú</em></div></div></div>
+      <div class="h" style="top:1200px;font-size:96px"><span class="w">y otra para</span><br /><span class="w acc" style="font-size:136px">tu pareja</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = (sel, times) => times.forEach((t, i) => tl.fromTo(gsap.utils.toArray(sel + " .w")[i], { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, t));
+    tl.fromTo("#pareja-sc", { x: 1080 }, { x: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0);
+    W("#pareja-sc", [0.05, 0.82, 1.25]);
+    tl.fromTo("#pa-a", { x: -500, rotation: -10, opacity: 0 }, { x: 0, rotation: -4, opacity: 1, duration: 0.4, ease: "back.out(1.4)" }, 0.05);
+    tl.fromTo("#pa-b", { x: 500, rotation: 10, opacity: 0 }, { x: 0, rotation: 4, opacity: 1, duration: 0.4, ease: "back.out(1.4)" }, 0.82);
+    tl.to("#pareja-sc", { x: -1080, duration: 0.22, ease: "power3.in" }, 2.15 - 0.22);
+    window.__timelines["pareja"] = tl;
+  </script>
+</template>
