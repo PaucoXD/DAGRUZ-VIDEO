@@ -1,0 +1,197 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 2,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 1.583,
+        "selector": "#bg-clouds",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -70.44,
+          "top": -122.28,
+          "right": 1147.14,
+          "bottom": 2042.28,
+          "width": 1217.58,
+          "height": 2164.57
+        },
+        "containerSelector": "#bg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 70.44,
+          "right": 67.14,
+          "top": 122.28,
+          "bottom": 122.28
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -70.44,
+          "y": -122.28,
+          "width": 1217.58,
+          "height": 2164.57
+        },
+        "firstSeen": 1.583,
+        "lastSeen": 26.917,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.583,
+          4.75,
+          7.917,
+          11.083,
+          14.25,
+          17.417,
+          20.583,
+          23.75,
+          26.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 1.583,
+        "selector": "#bg-fog",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -230.29,
+          "top": 576,
+          "right": 1497.71,
+          "bottom": 1728,
+          "width": 1728,
+          "height": 1152
+        },
+        "containerSelector": "#bg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 230.29,
+          "right": 417.71
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -230.29,
+          "y": 576,
+          "width": 1728,
+          "height": 1152
+        },
+        "firstSeen": 1.583,
+        "lastSeen": 26.917,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.583,
+          4.75,
+          7.917,
+          11.083,
+          14.25,
+          17.417,
+          20.583,
+          23.75,
+          26.917
+        ]
+      }
+    ],
+    "duration": 28.5,
+    "samples": [
+      1.583,
+      4.75,
+      7.917,
+      11.083,
+      14.25,
+      17.417,
+      20.583,
+      23.75,
+      26.917
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 2,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.583,
+      7.917,
+      14.25,
+      20.583,
+      26.917
+    ],
+    "checked": 13,
+    "passed": 13
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 228
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

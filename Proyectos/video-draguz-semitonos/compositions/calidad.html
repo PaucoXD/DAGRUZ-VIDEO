@@ -1,0 +1,46 @@
+<template>
+  <style>
+    @font-face { font-family: "JB"; font-weight: 700; src: url(assets/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #ffffff; }
+    .w { display: inline-block; opacity: 0; margin: 0 0.08em; }
+    .acc { color: #e3000f; }
+    .h { position: absolute; left: 40px; right: 40px; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -0.04em; line-height: 1.02; }
+    .chip { position: absolute; font-family: "JB", monospace; font-weight: 700; letter-spacing: 0.1em; color: #c9c3d8; text-align: center; left: 0; right: 0; }
+    .card { position: absolute; border-radius: 26px; overflow: hidden; background-size: cover; background-position: center; box-shadow: 0 0 40px rgba(160, 120, 255, 0.45), 0 20px 50px rgba(0, 0, 0, 0.5); border: 3px solid rgba(201, 195, 216, 0.35); }
+    .tag { position: absolute; padding: 12px 26px; border-radius: 14px; background: #e3000f; font-family: "JB", monospace; font-size: 42px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; text-transform: uppercase; }
+    #ca-h { top: 200px; font-size: 96px; }
+    #ca-d { position: absolute; left: 340px; top: 450px; width: 400px; height: 120px; border-radius: 14px; background: #e3000f; font-size: 72px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 16px 50px rgba(227, 0, 15, 0.45); opacity: 0; }
+    #ca-p { top: 610px; font-size: 40px; }
+    .ca-c { top: 720px; width: 480px; height: 480px; }
+    #ca-c1 { left: 40px; } #ca-c2 { left: 560px; }
+    .ca-l { position: absolute; top: 1240px; width: 540px; text-align: center; font-size: 80px; font-weight: 900; text-transform: uppercase; }
+    #ca-l1 { left: 10px; } #ca-l2 { left: 530px; }
+    #ca-a { top: 1400px; font-size: 44px; }
+  </style>
+  <div id="root" data-composition-id="calidad" data-width="1080" data-height="1920">
+    <div id="calidad-sc">
+      <div class="h" id="ca-h"><span class="w">Listos para</span><br /><span class="w acc">estampar</span></div>
+      <div id="ca-d">DTF</div>
+      <div class="chip" id="ca-p"><span class="w">COLORES QUE NO SE PIERDEN</span></div>
+      <div class="card ca-c" id="ca-c1" style="background-image:url(assets/img/st/06-cuervo-regular.jpg)"></div>
+      <div class="card ca-c" id="ca-c2" style="background-image:url(assets/img/st/07-rinoceronte-oversize.jpg)"></div>
+      <div class="ca-l" id="ca-l1"><span class="w">Regular</span></div>
+      <div class="ca-l" id="ca-l2"><span class="w acc">Oversize</span></div>
+      <div class="chip" id="ca-a"><span class="w">100% ALGODÓN</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = (sel, times) => times.forEach((t, i) => tl.fromTo(`${sel} .w:nth-of-type(${i + 1})`, { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, t));
+    tl.fromTo("#calidad-sc", { x: 1080 }, { x: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0);
+    W("#ca-h", [0.3, 0.6]);
+    tl.fromTo("#ca-d", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 1.7);
+    W("#ca-p", [2.4]);
+    W("#ca-a", [4.05]);
+    tl.fromTo(".ca-c", { y: 300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.3, ease: "back.out(1.4)" }, 2.9);
+    W("#ca-l1", [5.4]);
+    W("#ca-l2", [6.05]);
+    tl.to("#calidad-sc", { x: -1080, duration: 0.22, ease: "power3.in" }, 7.0 - 0.22);
+    window.__timelines["calidad"] = tl;
+  </script>
+</template>
