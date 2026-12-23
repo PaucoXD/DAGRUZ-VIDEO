@@ -1,0 +1,51 @@
+<template>
+  <style>
+    @font-face { font-family: "JB"; font-weight: 700; src: url(assets/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #ffffff; }
+    .w { display: inline-block; opacity: 0; margin: 0 0.08em; }
+    .acc { color: #e3000f; }
+    .h { position: absolute; left: 40px; right: 40px; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -0.04em; line-height: 1.02; }
+    .chip { position: absolute; font-family: "JB", monospace; font-weight: 700; letter-spacing: 0.1em; color: #c9c3d8; text-align: center; left: 0; right: 0; }
+    .card { position: absolute; border-radius: 26px; overflow: hidden; background-size: cover; background-position: center; box-shadow: 0 0 40px rgba(160, 120, 255, 0.45), 0 20px 50px rgba(0, 0, 0, 0.5); border: 3px solid rgba(201, 195, 216, 0.35); }
+    .tag { position: absolute; padding: 12px 26px; border-radius: 14px; background: #e3000f; font-family: "JB", monospace; font-size: 42px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; text-transform: uppercase; }
+    #tm-tee { position: absolute; left: 90px; top: 300px; width: 900px; height: 990px; background: url(assets/img/tee-oversize.png) center / contain no-repeat; filter: drop-shadow(0 0 40px rgba(160, 120, 255, 0.5)); }
+    #tm-d { position: absolute; left: 540px; top: 500px; width: 470px; height: 580px; margin-left: -235px; background: url(assets/img/aguila-cut.png) center top / contain no-repeat; transform-origin: 50% 0%; }
+    #tm-l { position: absolute; left: 0; right: 0; top: 1340px; display: flex; justify-content: center; gap: 24px; }
+    .tm-s { padding: 18px 34px; border-radius: 16px; border: 4px solid rgba(201, 195, 216, 0.5); font-size: 54px; font-weight: 900; text-transform: uppercase; color: #8a84a0; }
+    .tm-c { position: absolute; left: 0; right: 0; top: 1520px; text-align: center; font-size: 62px; font-weight: 900; text-transform: uppercase; opacity: 0; line-height: 1.1; }
+    .tm-c small { display: block; font-family: "JB", monospace; font-size: 38px; color: #c9c3d8; letter-spacing: 0.08em; }
+    #tm-star { position: absolute; left: 650px; top: 1250px; padding: 8px 18px; border-radius: 10px; background: #ffd23f; color: #0d0d0f; font-family: "JB", monospace; font-size: 30px; font-weight: 700; opacity: 0; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="tamano" data-width="1080" data-height="1920">
+    <div id="tamano-sc">
+      <div id="tm-tee"></div>
+      <div id="tm-d"></div>
+      <div id="tm-l"><div class="tm-s" id="tm-s1">Chico</div><div class="tm-s" id="tm-s2">Mediano</div><div class="tm-s" id="tm-s3">Grande</div></div>
+      <div id="tm-star">★ EL MÁS PEDIDO</div>
+      <div class="tm-c" id="tm-c1">Discreto<small>IDEAL PARA EL PECHO, COMO UN LOGO</small></div>
+      <div class="tm-c" id="tm-c2">El más pedido<small>SE VE BIEN EN CUALQUIER CORTE</small></div>
+      <div class="tm-c" id="tm-c3"><span class="acc">Se nota desde lejos</span><small>PARA LOS QUE QUIEREN DESTACAR</small></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = (sel, times) => times.forEach((t, i) => tl.fromTo(`${sel} .w:nth-of-type(${i + 1})`, { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, t));
+    tl.fromTo("#tamano-sc", { x: 1080 }, { x: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0);
+    tl.fromTo("#tm-tee", { y: 300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.3)" }, 0.05);
+    tl.fromTo("#tm-d", { scale: 0 }, { scale: 0.3, duration: 0.35, ease: "back.out(2)" }, 0.15);
+    tl.to("#tm-d", { scale: 0.62, duration: 0.35, ease: "back.out(2)" }, 3.86);
+    tl.to("#tm-d", { scale: 1, duration: 0.4, ease: "back.out(2)" }, 7.36);
+    [["#tm-s1", 0.15], ["#tm-s2", 3.86], ["#tm-s3", 7.36]].forEach(([s, t], i, a) => {
+      tl.to(s, { color: "#ffffff", borderColor: "#e3000f", backgroundColor: "rgba(227, 0, 15, 0.35)", scale: 1.08, duration: 0.2 }, t);
+      if (i < 2) tl.to(s, { color: "#8a84a0", borderColor: "rgba(201, 195, 216, 0.5)", backgroundColor: "rgba(0, 0, 0, 0)", scale: 1, duration: 0.2 }, a[i + 1][1]);
+    });
+    [["#tm-c1", 0.9, 3.8], ["#tm-c2", 4.6, 7.3], ["#tm-c3", 7.9, 9.9]].forEach(([s, a, b]) => {
+      tl.fromTo(s, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, a);
+      tl.to(s, { opacity: 0, duration: 0.15 }, b);
+    });
+    tl.fromTo("#tm-star", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 4.6);
+    tl.to("#tm-star", { opacity: 0, duration: 0.15 }, 7.3);
+    tl.to("#tamano-sc", { x: -1080, duration: 0.22, ease: "power3.in" }, 10.2 - 0.22);
+    window.__timelines["tamano"] = tl;
+  </script>
+</template>
