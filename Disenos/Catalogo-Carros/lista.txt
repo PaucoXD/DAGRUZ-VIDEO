@@ -1,0 +1,42 @@
+CR-01|Honda Civic Type R|JDM|TYPE R.png
+CR-02|Toyota AE86|JDM|COROLLA AE86 INITIAL D 1.png
+CR-03|Toyota Supra MK4|JDM|SUPRA MK4.png
+CR-04|Toyota Supra MK4 naranja|JDM|TOYOTA SUPRA MK4 BRIAN.png
+CR-05|Toyota Supra A90|JDM|supra a90.png
+CR-06|Nissan Skyline R34|JDM|NISSAN R34.png
+CR-07|Nissan Skyline|JDM|nissan skyline.png
+CR-08|Nissan GT-R Nismo|JDM|GTR NISMO 1.png
+CR-09|R34 y Supra MK4|JDM|NISSAN Y SUPRA.png
+CR-10|Mazda RX-7|JDM|MAZDA RX-7 FANDF.png
+CR-11|Ford Mustang GT500 Shelby|Muscle|FORD MUSTANG GT500 SHELBY.png
+CR-12|Ford Mustang Shelby rojo|Muscle|FORD MUSTANG SHELBY RED.png
+CR-13|Ford Mustang Fastback 1965|Clásico|ford mustang fastback 1965.png
+CR-14|Dodge Challenger|Muscle|DODGE CHALLENGER.png
+CR-15|Dodge Charger 1970|Clásico|DODGE CHARGER 1970.png
+CR-16|Dodge Challenger Hellcat|Muscle|DODGE CHARGER SRT HELLCAT.png
+CR-17|DeLorean|Clásico|DELOREAN.png
+CR-18|Porsche 911 Turbo rosa|Europeo|PORSCHE 911 TURBO S.png
+CR-19|Porsche 911 GT3|Europeo|GRAY PORSCHE 911 GT3 2023.png
+CR-20|Porsche 911 GT3 RS morado|Europeo|PORSCHE BERRY PURPLE.png
+CR-21|Porsche 911 RS verde|Europeo|PORSCHE RAWR.png
+CR-22|Mercedes AMG|Europeo|AMG 1.png
+CR-23|Mercedes-Benz verde|Europeo|MERCDES-BENZ GREEN.png
+CR-24|Mercedes-Benz|Europeo|MERCEDES01.png
+CR-25|Mercedes G-Wagon|Europeo|G-WAGEN 1.png
+CR-26|BMW M3 GTR|Europeo|BMW M3 GTR.png
+CR-27|Audi R8 Spyder|Europeo|R8 SPYDER.png
+CR-28|Lamborghini Huracán|Exótico|LAMBORGHINI HURACAN.png
+CR-29|McLaren 720S|Exótico|MCLAREN 720S ORANGE.png
+CR-30|Bugatti Chiron|Exótico|BUGATTI CHIRON PUR SPORT.png
+CR-31|Jeep Rubicon|Todoterreno|RUBICON YELLOW.png
+CR-32|Checo Pérez F1|F1|CHECO PEREZ F1.png
+CR-33|Max Verstappen F1|F1|F1 CAR MAX VERSTAPPEN.png
+CR-34|Lando Norris F1|F1|F1 NORRIS.png
+CR-35|Ferrari F1|F1|FERRARI FORMULA 1 TEAM.png
+CR-36|Yamaha YZF R6|Moto|YAMAHA YZF R6.png
+CR-37|Harley-Davidson FXDR|Moto|HARLEY DAVIDSON FXDR 2.png
+CR-38|Ducati Streetfighter V4|Moto|ducati streetfighter3.png
+CR-39|Yamaha YZ250|Moto|YAMAHA YZ250 2.png
+CR-40|Honda Africa Twin|Moto|Honda CRF 1000 L Africa Twin ABS.png
+CR-41|BMW S1000RR|Moto|BMW S1000RR.png
+CR-42|Honda S2000 rosa|JDM|HONDA SUKI.png
