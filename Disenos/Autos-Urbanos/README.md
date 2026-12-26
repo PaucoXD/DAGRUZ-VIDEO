@@ -7,3 +7,5 @@ Diseños de la carpeta del pack *Autos Urbanos* (+130 DISEÑOS CARROS). Original
 - ae86: COROLLA AE86 1.png (tinta negra, playera blanca)
 - amg: AMG 1.png (tinta negra)
 - camaro: CAMARO SS 1.png (tinta negra)
+- mustang-shelby: FORD MUSTANG SHELBY RED.png (tinta blanca)
+- camaro-blanco: CHEVROLET CAMARO - BLANCO.png (tinta blanca)

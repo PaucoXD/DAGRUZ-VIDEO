@@ -1,0 +1,41 @@
+<template>
+  <style>
+    @font-face { font-family: "JB"; font-weight: 700; src: url(assets/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #ffffff; }
+    .w { display: inline-block; opacity: 0; margin: 0 0.08em; }
+    .acc { color: #e3000f; }
+    .h { position: absolute; left: 40px; right: 40px; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -0.04em; line-height: 1.02; z-index: 2; }
+    .mk { position: absolute; background-position: center; background-size: contain; background-repeat: no-repeat; }
+    .lbl { position: absolute; width: 520px; text-align: center; font-size: 70px; font-weight: 900; letter-spacing: -0.03em; text-transform: uppercase; }
+    #am-m { left: 10px; top: 520px; width: 530px; height: 575px; background-image: url(assets/img/autos/mustang-tee.png); filter: drop-shadow(0 0 40px rgba(227,0,15,0.6)); }
+    #am-c { left: 540px; top: 520px; width: 530px; height: 575px; background-image: url(assets/img/autos/camaro-tee.png); filter: drop-shadow(0 0 40px rgba(120,170,255,0.6)); }
+    .am-chip { position: absolute; left: 140px; right: 140px; height: 170px; border-radius: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+    .am-chip small { font-family: "JB", monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.1em; }
+    .am-chip b { font-size: 80px; font-weight: 900; letter-spacing: -0.03em; }
+    #am-a { top: 1170px; background: #ffffff; color: #0d0d0f; }
+    #am-d { top: 1380px; background: #e3000f; color: #ffffff; }
+  </style>
+  <div id="root" data-composition-id="ambas" data-width="1080" data-height="1920">
+    <div id="ambas-sc">
+      <div class="h" style="top:200px;font-size:100px"><span class="w">Las dos</span><br /><span class="w acc">las tenemos</span></div>
+      <div class="mk" id="am-m"></div><div class="mk" id="am-c"></div>
+      <div class="am-chip" id="am-a"><small>PLAYERA</small><b>100% ALGODÓN</b></div>
+      <div class="am-chip" id="am-d"><small>IMPRESIÓN</small><b>DTF</b></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = (sel, times) => times.forEach((t, i) => tl.fromTo(gsap.utils.toArray(sel + " .w")[i], { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, t));
+    const slam = (el, t) => tl.fromTo(el, { scale: 2.6 }, { scale: 1, duration: 0.25, ease: "power4.out" }, t);
+    const shake = (sel, t) => { tl.fromTo(sel, { x: 0, y: 0 }, { x: 14, y: -10, duration: 0.04, repeat: 5, yoyo: true, ease: "none" }, t); tl.set(sel, { x: 0, y: 0 }, t + 0.25); };
+    tl.fromTo("#ambas-sc", { x: 1080 }, { x: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0);
+    W("#ambas-sc", [0.0, 0.3]);
+    tl.fromTo("#am-m", { x: -500, rotation: -15 }, { x: 0, rotation: -4, duration: 0.4, ease: "back.out(1.5)" }, 0.05);
+    tl.fromTo("#am-c", { x: 500, rotation: 15 }, { x: 0, rotation: 4, duration: 0.4, ease: "back.out(1.5)" }, 0.15);
+    tl.fromTo("#am-a", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 1.4);
+    tl.fromTo("#am-d", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.out" }, 3.2);
+    shake("#ambas-sc", 3.25);
+    tl.to("#ambas-sc", { x: -1080, duration: 0.22, ease: "power3.in" }, 4.1 - 0.22);
+    window.__timelines["ambas"] = tl;
+  </script>
+</template>

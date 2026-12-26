@@ -1,0 +1,46 @@
+<template>
+  <style>
+    @font-face { font-family: "JB"; font-weight: 700; src: url(assets/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #ffffff; }
+    .w { display: inline-block; opacity: 0; margin: 0 0.08em; }
+    .acc { color: #e3000f; }
+    .h { position: absolute; left: 40px; right: 40px; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -0.04em; line-height: 1.02; z-index: 2; }
+    .mk { position: absolute; background-position: center; background-size: contain; background-repeat: no-repeat; }
+    .lbl { position: absolute; width: 520px; text-align: center; font-size: 70px; font-weight: 900; letter-spacing: -0.03em; text-transform: uppercase; }
+    #vt-box { position: absolute; left: 80px; right: 80px; top: 640px; height: 150px; border-radius: 75px; background: #ffffff; color: #0d0d0f; display: flex; align-items: center; padding: 0 50px; font-size: 54px; font-weight: 800; box-shadow: 0 0 50px rgba(160,120,255,0.5); }
+    #vt-ph { color: #9a96a6; position: absolute; left: 50px; }
+    #vt-ty { overflow: hidden; white-space: nowrap; width: 0; border-right: 5px solid #e3000f; }
+    .vt-b { position: absolute; top: 980px; width: 440px; height: 200px; border-radius: 30px; display: flex; align-items: center; justify-content: center; font-size: 76px; font-weight: 900; letter-spacing: -0.03em; opacity: 0; }
+    #vt-m { left: 80px; background: #e3000f; box-shadow: 0 0 50px rgba(227,0,15,0.6); }
+    #vt-c { left: 560px; background: #2c4e8a; box-shadow: 0 0 50px rgba(120,170,255,0.5); }
+    .vt-i { position: absolute; top: 1220px; width: 440px; height: 480px; background-position: center; background-size: contain; background-repeat: no-repeat; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="vota" data-width="1080" data-height="1920">
+    <div id="vota-sc">
+      <div class="h" style="top:220px;font-size:170px"><span class="w acc">Comenta</span></div>
+      <div class="h" style="top:420px;font-size:70px"><span class="w">¿Cuál te llevarías?</span></div>
+      <div id="vt-box"><span id="vt-ph">Escribe un comentario...</span><span id="vt-ty">TEAM MUSTANG</span></div>
+      <div class="vt-b" id="vt-m">MUSTANG</div><div class="vt-b" id="vt-c">CAMARO</div>
+      <div class="vt-i" id="vt-mi" style="left:80px;background-image:url(assets/img/autos/mustang-cut.png)"></div>
+      <div class="vt-i" id="vt-ci" style="left:560px;background-image:url(assets/img/autos/camaro-cut.png)"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = (sel, times) => times.forEach((t, i) => tl.fromTo(gsap.utils.toArray(sel + " .w")[i], { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, t));
+    const slam = (el, t) => tl.fromTo(el, { scale: 2.6 }, { scale: 1, duration: 0.25, ease: "power4.out" }, t);
+    const shake = (sel, t) => { tl.fromTo(sel, { x: 0, y: 0 }, { x: 14, y: -10, duration: 0.04, repeat: 5, yoyo: true, ease: "none" }, t); tl.set(sel, { x: 0, y: 0 }, t + 0.25); };
+    tl.fromTo("#vota-sc", { x: 1080 }, { x: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0);
+    W("#vota-sc", [0.05, 1.86]);
+    slam(gsap.utils.toArray("#vota-sc .w")[0], 0.05);
+    tl.fromTo("#vt-box", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.2);
+    tl.to("#vt-ph", { opacity: 0, duration: 0.05 }, 0.55);
+    tl.fromTo("#vt-ty", { width: 0 }, { width: 500, duration: 0.6, ease: "steps(12)" }, 0.55);
+    tl.fromTo("#vt-m", { opacity: 0, x: -300 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.6)" }, 0.6);
+    tl.fromTo("#vt-c", { opacity: 0, x: 300 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.6)" }, 1.25);
+    tl.fromTo(["#vt-mi", "#vt-ci"], { opacity: 0, y: 200 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.15, ease: "back.out(1.4)" }, 1.0);
+    [1.9, 2.5, 3.1].forEach((t, i) => { const a = i % 2 ? "#vt-c" : "#vt-m"; tl.to(a, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1 }, t); });
+    tl.to("#vota-sc", { x: -1080, duration: 0.22, ease: "power3.in" }, 3.7 - 0.22);
+    window.__timelines["vota"] = tl;
+  </script>
+</template>

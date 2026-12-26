@@ -1,0 +1,63 @@
+<template>
+  <style>
+    @font-face { font-family: "JB"; font-weight: 700; src: url(assets/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #ffffff; }
+    .w { display: inline-block; opacity: 0; margin: 0 0.08em; }
+    .acc { color: #e3000f; }
+    .h { position: absolute; left: 40px; right: 40px; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -0.04em; line-height: 1.02; z-index: 2; }
+    .mk { position: absolute; background-position: center; background-size: contain; background-repeat: no-repeat; }
+    .lbl { position: absolute; width: 520px; text-align: center; font-size: 70px; font-weight: 900; letter-spacing: -0.03em; text-transform: uppercase; }
+    #vs-l { position: absolute; left: 0; top: 0; width: 540px; height: 1920px; background: linear-gradient(180deg, rgba(227,0,15,0) 20%, rgba(227,0,15,0.45) 55%, rgba(227,0,15,0) 95%); opacity: 0; }
+    #vs-r { position: absolute; left: 540px; top: 0; width: 540px; height: 1920px; background: linear-gradient(180deg, rgba(120,170,255,0) 20%, rgba(120,170,255,0.4) 55%, rgba(120,170,255,0) 95%); opacity: 0; }
+    #vs-mt { left: 10px; top: 600px; width: 530px; height: 575px; background-image: url(assets/img/autos/mustang-tee.png); filter: brightness(0.12) drop-shadow(0 0 30px rgba(227,0,15,0.6)); }
+    #vs-ct { left: 540px; top: 600px; width: 530px; height: 575px; background-image: url(assets/img/autos/camaro-tee.png); filter: brightness(0.12) drop-shadow(0 0 30px rgba(120,170,255,0.6)); }
+    #vs-badge { position: absolute; left: 400px; top: 760px; width: 280px; height: 280px; border-radius: 50%; background: #ffffff; color: #e3000f; display: flex; align-items: center; justify-content: center; font-size: 150px; font-weight: 900; font-style: italic; letter-spacing: -0.06em; box-shadow: 0 0 60px rgba(255,255,255,0.6); z-index: 3; opacity: 0; }
+    #vs-hd { position: absolute; left: 0; right: 0; top: 0; }
+    #vs-lm { left: 10px; top: 1200px; color: #ff3b47; opacity: 0; }
+    #vs-lc { left: 545px; top: 1200px; color: #9cc2ff; opacity: 0; }
+    #vs-sub { position: absolute; left: 0; right: 0; top: 1330px; display: flex; }
+    #vs-sub div { width: 540px; text-align: center; font-family: "JB", monospace; font-size: 34px; font-weight: 700; letter-spacing: 0.08em; color: #c9c3d8; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="versus" data-width="1080" data-height="1920">
+    <div id="versus-sc">
+      <div id="vs-l"></div><div id="vs-r"></div>
+      <div id="vs-h1"><div class="h" style="top:220px;font-size:96px">Esto se va a</div><div class="h" style="top:330px;font-size:120px"><span class="w acc">poner bueno</span></div></div>
+      <div id="vs-h2"><div class="h" style="top:170px;font-size:110px"><span class="w" style="color:#ff3b47">Team Mustang</span></div><div class="h" style="top:300px;font-size:70px"><span class="w">o</span></div><div class="h" style="top:390px;font-size:110px"><span class="w" style="color:#9cc2ff">Team Camaro</span></div></div>
+      <div class="mk" id="vs-mt"></div><div class="mk" id="vs-ct"></div>
+      <div id="vs-badge">VS</div>
+      <div class="lbl" id="vs-lm">Mustang</div><div class="lbl" id="vs-lc">Camaro</div>
+      <div id="vs-sub"><div id="vs-s1">SHELBY GT500</div><div id="vs-s2">CHEVROLET</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = (sel, times) => times.forEach((t, i) => tl.fromTo(gsap.utils.toArray(sel + " .w")[i], { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, t));
+    const slam = (el, t) => tl.fromTo(el, { scale: 2.6 }, { scale: 1, duration: 0.25, ease: "power4.out" }, t);
+    const shake = (sel, t) => { tl.fromTo(sel, { x: 0, y: 0 }, { x: 14, y: -10, duration: 0.04, repeat: 5, yoyo: true, ease: "none" }, t); tl.set(sel, { x: 0, y: 0 }, t + 0.25); };
+    W("#vs-h1", [1.58]);
+    slam(gsap.utils.toArray("#vs-h1 .w")[0], 1.58);
+    shake("#versus-sc", 1.62);
+    tl.fromTo(["#vs-mt", "#vs-ct"], { y: 400 }, { y: 0, duration: 0.5, stagger: 0.1, ease: "back.out(1.4)" }, 0.1);
+    tl.to("#vs-h1", { opacity: 0, duration: 0.12 }, 2.4);
+    W("#vs-h2", [2.46, 3.38, 3.58]);
+    slam(gsap.utils.toArray("#vs-h2 .w")[0], 2.46);
+    slam(gsap.utils.toArray("#vs-h2 .w")[2], 3.58);
+    tl.fromTo("#vs-l", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 2.5);
+    tl.to("#vs-l", { opacity: 0.25, duration: 0.4 }, 2.8);
+    tl.fromTo("#vs-r", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 3.6);
+    tl.to("#vs-r", { opacity: 0.25, duration: 0.4 }, 3.9);
+    tl.fromTo("#vs-badge", { opacity: 0, scale: 3, rotation: -40 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "power4.out" }, 4.0);
+    shake("#versus-sc", 4.05);
+    tl.to("#vs-badge", { scale: 1.1, duration: 0.25, yoyo: true, repeat: 7, ease: "sine.inOut" }, 4.4);
+    tl.to("#vs-mt", { filter: "brightness(1) drop-shadow(0 0 40px rgba(227,0,15,0.8))", scale: 1.06, duration: 0.2 }, 5.55);
+    tl.fromTo("#vs-l", { opacity: 0.25 }, { opacity: 1, duration: 0.1 }, 5.55);
+    tl.fromTo("#vs-lm", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power4.out" }, 5.58);
+    tl.fromTo("#vs-s1", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 6.06);
+    tl.to("#vs-ct", { filter: "brightness(1) drop-shadow(0 0 40px rgba(120,170,255,0.8))", scale: 1.06, duration: 0.2 }, 7.7);
+    tl.fromTo("#vs-r", { opacity: 0.25 }, { opacity: 1, duration: 0.1 }, 7.7);
+    tl.fromTo("#vs-lc", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power4.out" }, 8.2);
+    tl.fromTo("#vs-s2", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 7.74);
+    tl.to("#versus-sc", { x: -1080, duration: 0.22, ease: "power3.in" }, 8.9 - 0.22);
+    window.__timelines["versus"] = tl;
+  </script>
+</template>
