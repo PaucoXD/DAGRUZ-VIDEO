@@ -9,3 +9,5 @@ Diseños de la carpeta del pack *Autos Urbanos* (+130 DISEÑOS CARROS). Original
 - camaro: CAMARO SS 1.png (tinta negra)
 - mustang-shelby: FORD MUSTANG SHELBY RED.png (tinta blanca)
 - camaro-blanco: CHEVROLET CAMARO - BLANCO.png (tinta blanca)
+- vocho-blanco-tee.png: Autos/BOCHO/300ppi/Recurso 4n.png (tinta negra, playera blanca)
+- vocho-negro-tee.png: Cars V2.0 - Full PNG/volkswagen.png (fondo negro quitado, playera negra)
