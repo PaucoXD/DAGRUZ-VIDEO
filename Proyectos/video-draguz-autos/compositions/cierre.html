@@ -20,7 +20,7 @@
 
     tl.fromTo("#cie-logo", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "expo.out" }, 0.0);
     tl.fromTo("#cie-logo", { x: 0 }, { x: 10, duration: 0.04, repeat: 5, yoyo: true, ease: "none" }, 0.1);
-    [1.28, 1.6, 1.94].forEach((t, i) => {
+    [1.1, 1.5, 1.9].forEach((t, i) => {
       tl.fromTo(`.cie-w:nth-child(${i + 1})`, { opacity: 0, y: 30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.18, ease: "power3.out" }, t);
     });
     tl.fromTo("#cie-feat", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 1.9);

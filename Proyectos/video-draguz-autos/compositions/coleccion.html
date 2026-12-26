@@ -1,0 +1,50 @@
+<template>
+  <style>
+    @font-face { font-family: "JB"; font-weight: 700; src: url(assets/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #ffffff; }
+    .w { display: inline-block; opacity: 0; margin: 0 0.08em; }
+    .acc { color: #e3000f; }
+    .h { position: absolute; left: 40px; right: 40px; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -0.04em; line-height: 1.02; z-index: 2; }
+    .mk { position: absolute; background-position: center; background-size: contain; background-repeat: no-repeat; filter: drop-shadow(0 0 40px rgba(160, 120, 255, 0.5)); }
+    .pill { padding: 16px 30px; border-radius: 16px; border: 4px solid rgba(201, 195, 216, 0.5); font-size: 46px; font-weight: 900; text-transform: uppercase; color: #8a84a0; white-space: nowrap; }
+    .fan { top: 470px; width: 560px; height: 607px; }
+    #co-one { left: 90px; top: 430px; width: 900px; height: 976px; opacity: 0; }
+    #co-tag { position: absolute; left: 0; right: 0; top: 1430px; text-align: center; }
+    #co-tag span { display: inline-block; padding: 18px 44px; background: #e3000f; border-radius: 16px; font-size: 96px; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; box-shadow: 0 0 50px rgba(227,0,15,0.6); opacity: 0; position: absolute; left: 50%; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="coleccion" data-width="1080" data-height="1920">
+    <div id="coleccion-sc">
+      <div id="co-h1"><div class="h" style="top:150px;font-size:96px"><span class="w">Esta colección</span><br /><span class="w acc" style="font-size:130px">es para ti</span></div></div>
+      <div id="co-h2"><div class="h" style="top:150px;font-size:110px"><span class="w">Autos</span><br /><span class="w acc" style="font-size:150px">urbanos</span></div></div>
+      <div class="mk fan" id="co-f1" style="left:-40px;background-image:url(assets/img/autos/amg-tee.png)"></div>
+      <div class="mk fan" id="co-f3" style="left:560px;background-image:url(assets/img/autos/camaro-tee.png)"></div>
+      <div class="mk fan" id="co-f2" style="left:260px;top:520px;background-image:url(assets/img/autos/typer-tee.png)"></div>
+      <div class="mk" id="co-one"></div>
+      <div id="co-tag"><span id="co-t1">JDM</span><span id="co-t2">Muscle cars</span><span id="co-t3">Clásicos</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = (sel, times) => times.forEach((t, i) => tl.fromTo(gsap.utils.toArray(sel + " .w")[i], { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, t));
+    const slam = (el, t) => tl.fromTo(el, { scale: 2.6 }, { scale: 1, duration: 0.25, ease: "power4.out" }, t);
+    const shake = (sel, t) => { tl.fromTo(sel, { x: 0, y: 0 }, { x: 14, y: -10, duration: 0.04, repeat: 5, yoyo: true, ease: "none" }, t); tl.set(sel, { x: 0, y: 0 }, t + 0.25); };
+    tl.fromTo("#coleccion-sc", { x: 1080 }, { x: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0);
+    W("#co-h1", [0.04, 1.0]);
+    tl.to("#co-h1", { opacity: 0, duration: 0.15 }, 1.35);
+    W("#co-h2", [1.42, 1.85]);
+    slam(gsap.utils.toArray("#co-h2 .w")[1], 1.85);
+    tl.fromTo("#co-f1", { x: -600, rotation: -30, opacity: 0 }, { x: 0, rotation: -10, opacity: 1, duration: 0.4, ease: "back.out(1.5)" }, 0.15);
+    tl.fromTo("#co-f3", { x: 600, rotation: 30, opacity: 0 }, { x: 0, rotation: 10, opacity: 1, duration: 0.4, ease: "back.out(1.5)" }, 0.3);
+    tl.fromTo("#co-f2", { y: 700, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.5)" }, 0.45);
+    tl.to(["#co-f1", "#co-f2", "#co-f3"], { scale: 0.3, opacity: 0, duration: 0.25, ease: "power3.in" }, 2.95);
+    [["assets/img/autos/typer-tee.png", "#co-t1", 3.2], ["assets/img/autos/challenger-tee.png", "#co-t2", 4.0], ["assets/img/autos/ae86-tee.png", "#co-t3", 4.72]].forEach(([img, tag, t], i, a) => {
+      tl.set("#co-one", { backgroundImage: "url(" + img + ")" }, t);
+      tl.fromTo("#co-one", { opacity: 1, x: 1100, skewX: -20 }, { x: 0, skewX: 0, opacity: 1, duration: 0.25, ease: "expo.out" }, t);
+      tl.fromTo(tag, { opacity: 0, scale: 2.4, xPercent: -50 }, { opacity: 1, scale: 1, xPercent: -50, duration: 0.22, ease: "power4.out" }, t);
+      if (i < 2) tl.to(tag, { opacity: 0, duration: 0.1 }, a[i + 1][2] - 0.05);
+      shake("#co-one", t + 0.15);
+    });
+    tl.to("#coleccion-sc", { x: -1080, duration: 0.22, ease: "power3.in" }, 5.5 - 0.22);
+    window.__timelines["coleccion"] = tl;
+  </script>
+</template>
