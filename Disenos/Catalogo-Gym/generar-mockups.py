@@ -15,6 +15,7 @@ yy, xx = np.mgrid[0:S, 0:S]; r = np.sqrt((xx - S / 2) ** 2 + (yy - S / 2) ** 2) 
 t = np.clip(r, 0, 1)[..., None]
 BG = Image.fromarray((np.array([58, 36, 92]) * (1 - t) + np.array([9, 9, 12]) * t).astype(np.uint8))
 NEGRA = {'GY-04','GY-13','GY-14','GY-19','GY-20','GY-25','GY-26','GY-27','GY-34','GY-36','GY-47'}
+BLANCA = {'GY-73','GY-74'}
 ITEMS = [l.split('|') for l in open(os.path.dirname(os.path.abspath(__file__)) + '/lista.txt', encoding='utf-8').read().strip().splitlines()]
 for code, name, cat, fn in ITEMS:
     d = Image.open(os.path.join(SRC, fn)); d.thumbnail((1800, 1800)); d = d.convert('RGBA')
@@ -25,6 +26,7 @@ for code, name, cat, fn in ITEMS:
     wf = (mn > 200).mean(); bf = (mx < 60).mean()
     lum = 255 if wf >= bf else 0  # mas blanco que negro en el diseno -> playera negra
     if code in NEGRA: lum = 255  # revisado a ojo: lleva letras blancas
+    if code in BLANCA: lum = 0  # revisado a ojo: letras oscuras
     base = tee if lum > 128 else white
     d = d.crop(d.getbbox()); tt = base.copy(); W = int(tt.width * 0.36); H = int(d.height * W / d.width)
     if H > tt.height * 0.62: H = int(tt.height * 0.62); W = int(d.width * H / d.height)

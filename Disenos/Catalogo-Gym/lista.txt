@@ -54,3 +54,37 @@ GY-53|Crossfit Saiya-jin|Anime|GYM - ANIME/PNG/GYM-16.png
 GY-54|Train Insaiyan|Anime|GYM - ANIME/PNG/GYM-17.png
 GY-55|Saiyan Fitness|Anime|GYM - ANIME/PNG/GYM-20.png
 GY-56|Broly Do You Even Lift|Anime|GYM - ANIME/PNG/GYM-21.png
+GY-57|Vine a levantar excusas|Frases|05.- MAYO/animales gym frases/PNG/1 (2).png
+GY-58|Levanto pesas no ánimos (gato)|Frases|05.- MAYO/animales gym frases/PNG/1 (3).png
+GY-59|Llegando a mi prime|Frases|05.- MAYO/animales gym frases/PNG/1 (4).png
+GY-60|¿Descanso? ¿Qué es eso?|Frases|05.- MAYO/animales gym frases/PNG/1 (5).png
+GY-61|Entrenar para no rodar|Frases|05.- MAYO/animales gym frases/PNG/1 (6).png
+GY-62|Más vale tarde que flojo|Frases|05.- MAYO/animales gym frases/PNG/1 (7).png
+GY-63|Gym ahora tacos después|Frases|05.- MAYO/animales gym frases/PNG/1 (8).png
+GY-64|No muestro mis gains|Frases|05.- MAYO/animales gym frases/PNG/1 (9).png
+GY-65|Brazo de 35|Frases|05.- MAYO/animales gym frases/PNG/1 (10).png
+GY-66|Levanto pesas no ánimos (gorila)|Frases|05.- MAYO/animales gym frases/PNG/1 (12).png
+GY-67|Repeticiones el gimnasio no tu ex|Frases|05.- MAYO/animales gym frases/PNG/1 (14).png
+GY-68|Mamá Fitness|Chicas|07.- JULIO/GYM MUJERES/14.png
+GY-69|Algunas madres levantan más|Chicas|07.- JULIO/GYM MUJERES/17.png
+GY-70|Esta chica ama el gym|Chicas|07.- JULIO/GYM MUJERES/18.png
+GY-71|Entrena como bestia|Chicas|07.- JULIO/GYM MUJERES/19.png
+GY-72|Brazo corazón|Chicas|07.- JULIO/GYM MUJERES/21.png
+GY-73|Instalando músculos|Chicas|07.- JULIO/GYM MUJERES/24.png
+GY-74|Batidos de proteína gratis|Chicas|07.- JULIO/GYM MUJERES/25.png
+GY-75|Excusas no queman calorías|Chicas|07.- JULIO/GYM MUJERES/3 (1).png
+GY-76|Comer dormir gym repetir|Frases|07.- JULIO/GYM MUJERES/4.png
+GY-77|Comer dormir entrenar repetir|Frases|07.- JULIO/GYM MUJERES/5.png
+GY-78|Gym Mode On|Frases|07.- JULIO/GYM MUJERES/7.png
+GY-79|Kid Buu Snake|Anime|10.- OCTUBRE/Gym nuevo/Gym nuevo/1 (1).png
+GY-80|Son Goku King of All|Anime|10.- OCTUBRE/Gym nuevo/Gym nuevo/1 (10).png
+GY-81|Goku Fire|Anime|10.- OCTUBRE/Gym nuevo/Gym nuevo/1 (11).png
+GY-82|Vegeta|Anime|10.- OCTUBRE/Gym nuevo/Gym nuevo/1 (12).png
+GY-83|Vegeta Warrior|Anime|10.- OCTUBRE/Gym nuevo/Gym nuevo/1 (2).png
+GY-84|Vegeta Saiyajin|Anime|10.- OCTUBRE/Gym nuevo/Gym nuevo/1 (3).png
+GY-85|Goku niño|Anime|10.- OCTUBRE/Gym nuevo/Gym nuevo/1 (4).png
+GY-86|Goku Shenlong|Anime|10.- OCTUBRE/Gym nuevo/Gym nuevo/1 (5).png
+GY-87|Deku Midoriya|Anime|10.- OCTUBRE/Gym nuevo/Gym nuevo/1 (8).png
+GY-88|Naruto Hokage|Anime|10.- OCTUBRE/Gym nuevo/Gym nuevo/1 (9).png
+GY-89|Kame House Gym|Anime|10.- OCTUBRE/Gym nuevo/Gym nuevo/Roshi.png
+GY-90|Majin Buu Gym|Anime|10.- OCTUBRE/Gym nuevo/Gym nuevo/magym boo.png
