@@ -1,0 +1,38 @@
+<template>
+  <style>
+    @font-face { font-family: "JB"; font-weight: 700; src: url(assets/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #ffffff; }
+    .w { display: inline-block; opacity: 0; margin: 0 0.08em; }
+    .acc { color: #e3000f; }
+    .h { position: absolute; left: 40px; right: 40px; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -0.04em; line-height: 1.02; }
+    .chip { position: absolute; font-family: "JB", monospace; font-weight: 700; letter-spacing: 0.1em; color: #c9c3d8; text-align: center; left: 0; right: 0; }
+    .card { position: absolute; border-radius: 26px; overflow: hidden; background-size: cover; background-position: center; box-shadow: 0 0 40px rgba(160, 120, 255, 0.45), 0 20px 50px rgba(0, 0, 0, 0.5); border: 3px solid rgba(201, 195, 216, 0.35); }
+    .tag { position: absolute; padding: 12px 26px; border-radius: 14px; background: #e3000f; font-family: "JB", monospace; font-size: 42px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; text-transform: uppercase; }
+    #ct-h { position: absolute; left: 0; right: 0; top: 380px; text-align: center; font-size: 84px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; }
+    .ct-b { position: absolute; left: 90px; right: 90px; height: 220px; border-radius: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 40px rgba(160, 120, 255, 0.4); opacity: 0; }
+    .ct-b small { font-family: "JB", monospace; font-size: 36px; font-weight: 700; letter-spacing: 0.1em; opacity: 0.85; }
+    .ct-b b { font-size: 84px; font-weight: 900; letter-spacing: -0.02em; white-space: nowrap; }
+    #ct-web { top: 960px; background: #ffffff; color: #0d0d0f; }
+    #ct-wa { top: 640px; background: #25d366; color: #ffffff; }
+  </style>
+  <div id="root" data-composition-id="contacto" data-width="1080" data-height="1920">
+    <div id="contacto-sc">
+      <div class="h" id="ct-h" style="font-size:84px"><span class="w">Pide la tuya</span></div>
+      <div class="ct-b" id="ct-web"><small>COTIZA EN LÍNEA</small><b>draguzshop.com</b></div>
+      <div class="ct-b" id="ct-wa"><small>WHATSAPP</small><b>81 2341 2206</b></div>
+      <div class="h" id="ct-ay" style="top:1270px;font-size:64px"><span class="w">Entrena con estilo</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = (sel, times) => times.forEach((t, i) => tl.fromTo(`${sel} .w:nth-of-type(${i + 1})`, { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, t));
+    tl.fromTo("#contacto-sc", { x: 1080 }, { x: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0);
+    W("#ct-h", [0.1]);
+    tl.fromTo("#ct-web", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 1.61);
+    tl.fromTo("#ct-wa", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 0.85);
+    W("#ct-ay", [2.4]);
+    tl.to("#ct-wa", { scale: 1.05, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.2);
+    tl.to("#contacto-sc", { x: -1080, duration: 0.22, ease: "power3.in" }, 3.11 - 0.22);
+    window.__timelines["contacto"] = tl;
+  </script>
+</template>
