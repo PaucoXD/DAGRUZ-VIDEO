@@ -1,0 +1,46 @@
+<template>
+  <style>
+    @font-face { font-family: "JB"; font-weight: 700; src: url(assets/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #ffffff; }
+    .w { display: inline-block; opacity: 0; margin: 0 0.08em; }
+    .acc { color: #e3000f; }
+    .h { position: absolute; left: 40px; right: 40px; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -0.04em; line-height: 1.02; z-index: 2; }
+    .tee { position: absolute; background-position: center; background-size: contain; background-repeat: no-repeat; filter: drop-shadow(0 0 34px rgba(160, 120, 255, 0.5)); }
+    .tag { position: absolute; padding: 14px 28px; border-radius: 14px; background: #e3000f; font-family: "JB", monospace; font-size: 44px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; text-transform: uppercase; box-shadow: 0 0 30px rgba(227,0,15,0.5); opacity: 0; z-index: 3; }
+    .gt { left: 140px; top: 660px; width: 800px; height: 866px; opacity: 0; }
+    .gl { position: absolute; left: 0; right: 0; top: 1530px; text-align: center; font-size: 130px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.04em; opacity: 0; z-index: 3; text-shadow: 0 0 40px rgba(227,0,15,0.6); white-space: nowrap; }
+    .acc2 { color: #e3000f; }
+  </style>
+  <div id="root" data-composition-id="gancho" data-width="1080" data-height="1920">
+    <div id="gancho-sc">
+      <div class="h" style="top:170px;font-size:96px"><span class="w">¿Eres fan de la</span></div>
+      <div class="h" style="top:280px;font-size:190px;line-height:0.92"><span class="w acc">Fórmula 1?</span></div>
+      <div class="tee gt" id="g1" style="background-image:url(assets/img/autos/t1.png);opacity:1"></div><div class="tee gt" id="g2" style="background-image:url(assets/img/autos/t2.png)"></div><div class="tee gt" id="g3" style="background-image:url(assets/img/autos/t3.png)"></div><div class="tee gt" id="g4" style="background-image:url(assets/img/autos/t4.png)"></div>
+      <div class="gl" id="l1">Checo</div><div class="gl" id="l2">Verstappen</div><div class="gl" id="l3">Norris</div><div class="gl acc2" id="l4">Ferrari</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = (sel, times) => times.forEach((t, i) => tl.fromTo(gsap.utils.toArray(sel + " .w")[i], { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, t));
+    const slam = (el, t) => tl.fromTo(el, { scale: 2.6 }, { scale: 1, duration: 0.25, ease: "power4.out" }, t);
+    const shake = (sel, t) => { tl.fromTo(sel, { x: 0, y: 0 }, { x: 14, y: -10, duration: 0.04, repeat: 5, yoyo: true, ease: "none" }, t); tl.set(sel, { x: 0, y: 0 }, t + 0.25); };
+    tl.fromTo("#g1", { x: 1100, rotation: 15 }, { x: 0, rotation: -3, duration: 0.45, ease: "power3.out" }, 0);
+    W("#gancho-sc", [0.37, 0.97]);
+    slam(gsap.utils.toArray("#gancho-sc .w")[1], 0.97);
+    shake("#gancho-sc", 1.01);
+    const T = [1.98, 2.46, 3.26, 3.82];
+    T.forEach((t, i) => {
+      const n = i + 1;
+      if (i > 0) {
+        tl.to("#g" + i, { x: -1100, rotation: -20, duration: 0.18, ease: "power2.in" }, t - 0.1);
+        tl.fromTo("#g" + n, { opacity: 0, x: 1100, rotation: 20 }, { opacity: 1, x: 0, rotation: i % 2 ? 3 : -3, duration: 0.22, ease: "power3.out" }, t - 0.05);
+        tl.set("#l" + i, { opacity: 0 }, t);
+      }
+      tl.fromTo("#l" + n, { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.out" }, t);
+    });
+    shake("#gancho-sc", T[3] + 0.04);
+    tl.to("#g4", { scale: 1.08, duration: 0.6, ease: "sine.out" }, T[3] + 0.1);
+    tl.to("#gancho-sc", { x: -1080, duration: 0.22, ease: "power3.in" }, 4.55 - 0.22);
+    window.__timelines["gancho"] = tl;
+  </script>
+</template>
