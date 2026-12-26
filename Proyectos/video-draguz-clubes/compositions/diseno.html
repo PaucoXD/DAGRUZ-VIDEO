@@ -1,0 +1,47 @@
+<template>
+  <style>
+    @font-face { font-family: "JB"; font-weight: 700; src: url(assets/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #ffffff; }
+    .w { display: inline-block; opacity: 0; margin: 0 0.08em; }
+    .acc { color: #e3000f; }
+    .h { position: absolute; left: 40px; right: 40px; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -0.04em; line-height: 1.02; z-index: 2; }
+    .tee { position: absolute; background: url(assets/img/tee-oversize.png) center / contain no-repeat; filter: drop-shadow(0 0 30px rgba(160, 120, 255, 0.45)); }
+    .club { position: absolute; left: 50%; top: 20%; width: 420px; margin-left: -210px; text-align: center; transform-origin: 50% 0; color: #fff; }
+    .club .lg { width: 150px; height: 150px; margin: 0 auto; border-radius: 50%; border: 5px dashed #ffffff; display: flex; align-items: center; justify-content: center; font-family: "JB", monospace; font-size: 24px; font-weight: 700; line-height: 1.1; background: radial-gradient(circle, rgba(227,0,15,0.5), rgba(227,0,15,0.1)); }
+    .club .nm { font-size: 76px; font-weight: 900; letter-spacing: -0.03em; line-height: 0.95; margin-top: 14px; }
+    .club .sb { font-family: "JB", monospace; font-size: 22px; font-weight: 700; letter-spacing: 0.12em; color: #ff4d5a; margin-top: 6px; }
+    .club svg { width: 92%; margin-top: 14px; }
+    .club .st { margin-top: 8px; height: 10px; background: repeating-linear-gradient(90deg, #e3000f 0 30px, transparent 30px 44px); }
+    #ds-tee { left: 90px; top: 520px; width: 900px; height: 976px; }
+    .ds-p { position: absolute; padding: 14px 26px; border-radius: 14px; background: #e3000f; font-size: 44px; font-weight: 900; text-transform: uppercase; box-shadow: 0 0 30px rgba(227,0,15,0.5); opacity: 0; z-index: 3; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="diseno" data-width="1080" data-height="1920">
+    <div id="diseno-sc">
+      <div class="h" style="top:180px;font-size:92px"><span class="w">Diseñamos la</span><br /><span class="w acc">de su club</span></div>
+      <div class="tee" id="ds-tee"><div class="club" style="transform:scale(1)"><div class="lg" id="ds-lg">TU<br>LOGO</div><div class="nm" id="ds-nm">TU CLUB</div><div class="sb" id="ds-sb">CAR CLUB · EST. 2026</div><div id="ds-car"><svg viewBox="0 0 200 80" fill="none" stroke="#fff" stroke-width="3"><path d="M10 58 L14 44 Q18 38 30 36 L62 32 L86 16 Q92 12 104 12 L140 12 Q150 12 158 20 L172 34 L186 38 Q194 40 194 48 L194 58 Z"/><circle cx="50" cy="60" r="12" fill="#111"/><circle cx="160" cy="60" r="12" fill="#111"/><path d="M92 18 L88 32 L150 32 L140 18 Z"/></svg></div><div class="st"></div></div></div>
+      <div class="ds-p" id="ds-p1" style="left:60px;top:740px">Su logo</div>
+      <div class="ds-p" id="ds-p2" style="left:690px;top:960px">Su nombre</div>
+      <div class="ds-p" id="ds-p3" style="left:60px;top:1200px">Sus carros</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = (sel, times) => times.forEach((t, i) => tl.fromTo(gsap.utils.toArray(sel + " .w")[i], { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, t));
+    const slam = (el, t) => tl.fromTo(el, { scale: 2.6 }, { scale: 1, duration: 0.25, ease: "power4.out" }, t);
+    const shake = (sel, t) => { tl.fromTo(sel, { x: 0, y: 0 }, { x: 14, y: -10, duration: 0.04, repeat: 5, yoyo: true, ease: "none" }, t); tl.set(sel, { x: 0, y: 0 }, t + 0.25); };
+    tl.fromTo("#diseno-sc", { x: 1080 }, { x: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0);
+    W("#diseno-sc", [0.04, 0.9]);
+    tl.fromTo("#ds-tee", { scale: 1.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "expo.out" }, 0.1);
+    tl.set(["#ds-lg", "#ds-nm", "#ds-sb", "#ds-car"], { opacity: 0 }, 0);
+    tl.fromTo("#ds-lg", { opacity: 0, scale: 0, rotation: -180 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2)" }, 2.07);
+    tl.fromTo("#ds-p1", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.25 }, 2.07);
+    tl.fromTo("#ds-nm", { opacity: 0, scale: 2.5 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.out" }, 2.55);
+    tl.fromTo("#ds-sb", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.75);
+    tl.fromTo("#ds-p2", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.25 }, 2.55);
+    shake("#ds-tee", 2.6);
+    tl.fromTo("#ds-car", { opacity: 0, x: -400 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 3.6);
+    tl.fromTo("#ds-p3", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.25 }, 3.6);
+    tl.to("#diseno-sc", { x: -1080, duration: 0.22, ease: "power3.in" }, 4.45 - 0.22);
+    window.__timelines["diseno"] = tl;
+  </script>
+</template>
