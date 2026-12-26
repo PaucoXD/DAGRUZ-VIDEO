@@ -1,0 +1,41 @@
+<template>
+  <style>
+    @font-face { font-family: "JB"; font-weight: 700; src: url(assets/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #ffffff; }
+    .w { display: inline-block; opacity: 0; margin: 0 0.08em; }
+    .acc { color: #e3000f; }
+    .h { position: absolute; left: 40px; right: 40px; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -0.04em; line-height: 1.02; z-index: 2; }
+    .tee { position: absolute; background-position: center; background-size: contain; background-repeat: no-repeat; filter: drop-shadow(0 0 34px rgba(160, 120, 255, 0.5)); }
+    .tag { position: absolute; padding: 14px 28px; border-radius: 14px; background: #e3000f; font-family: "JB", monospace; font-size: 44px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; text-transform: uppercase; box-shadow: 0 0 30px rgba(227,0,15,0.5); opacity: 0; z-index: 3; }
+    .ft { top: 760px; width: 520px; height: 563px; opacity: 0; }
+    .bl { position: absolute; padding: 12px 24px; border-radius: 14px; background: #ffffff; color: #0d0d0f; font-size: 50px; font-weight: 900; text-transform: uppercase; opacity: 0; z-index: 4; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="coleccion" data-width="1080" data-height="1920">
+    <div id="coleccion-sc">
+      <div class="h" style="top:190px;font-size:96px"><span class="w">Tenemos tu</span><br /><span class="w acc">moto en playera</span></div>
+      <div class="tee ft" id="f1" style="left:-40px;top:620px;background-image:url(assets/img/autos/moto-r6-negro-tee.png)"></div>
+      <div class="tee ft" id="f2" style="left:600px;top:640px;background-image:url(assets/img/autos/moto-harley-negro-tee.png)"></div>
+      <div class="tee ft" id="f3" style="left:-40px;top:1150px;background-image:url(assets/img/autos/moto-ducati-negro-tee.png)"></div>
+      <div class="tee ft" id="f4" style="left:600px;top:1170px;background-image:url(assets/img/autos/moto-africa-blanco-tee.png)"></div>
+      <div class="bl" id="b1" style="left:110px;top:1140px">Yamaha</div>
+      <div class="bl" id="b2" style="left:770px;top:1160px">Harley</div>
+      <div class="bl" id="b3" style="left:120px;top:1690px">Ducati</div>
+      <div class="bl" id="b4" style="left:780px;top:1710px">Honda</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        const W = (sel, times) => times.forEach((t, i) => tl.fromTo(gsap.utils.toArray(sel + " .w")[i], { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, t));
+    const slam = (el, t) => tl.fromTo(el, { scale: 2.6 }, { scale: 1, duration: 0.25, ease: "power4.out" }, t);
+    const shake = (sel, t) => { tl.fromTo(sel, { x: 0, y: 0 }, { x: 14, y: -10, duration: 0.04, repeat: 5, yoyo: true, ease: "none" }, t); tl.set(sel, { x: 0, y: 0 }, t + 0.25); };
+    tl.fromTo("#coleccion-sc", { x: 1080 }, { x: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0);
+    W("#coleccion-sc", [0.04, 0.68]);
+    slam(gsap.utils.toArray("#coleccion-sc .w")[1], 0.68);
+    [1.72, 2.56, 3.0, 3.72].forEach((t, i) => {
+      tl.fromTo("#f" + (i + 1), { opacity: 0, scale: 0, rotation: i % 2 ? 25 : -25 }, { opacity: 1, scale: 1, rotation: i % 2 ? 5 : -5, duration: 0.3, ease: "back.out(2)" }, t - 0.05);
+      tl.fromTo("#b" + (i + 1), { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.out" }, t);
+    });
+    tl.to("#coleccion-sc", { x: -1080, duration: 0.22, ease: "power3.in" }, 4.38 - 0.22);
+    window.__timelines["coleccion"] = tl;
+  </script>
+</template>
